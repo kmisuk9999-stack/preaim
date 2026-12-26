@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PREAIM — Booth Leaderboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1426'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%233fe0ff' stroke-width='4'/%3E%3Cpath d='M32 8v12M32 44v12M8 32h12M44 32h12' stroke='%23eaf2ff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%233fe0ff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="src/styles.css" />
+</head>
+<body class="display-body">
+<div id="display" class="display">
+  <header class="display-head">
+    <div class="display-brand">
+      <span class="display-mark">PREAIM</span>
+      <span class="display-sub">BOOTH LEADERBOARD</span>
+    </div>
+    <div class="display-session" id="display-session">60-SECOND RUN · MOUSE ONLY</div>
+  </header>
+
+  <main class="display-main">
+    <section class="display-board">
+      <div class="board-title">TODAY'S TOP 10</div>
+      <div id="board" class="board">
+        <div class="board-empty">NO RUNS YET — STEP UP AND SET THE PACE</div>
+      </div>
+    </section>
+
+    <aside class="display-side">
+      <section class="side-card live">
+        <div class="side-k">NOW PLAYING</div>
+        <div id="live-name" class="live-name">— — —</div>
+        <div id="live-score" class="live-score">0</div>
+        <div class="live-bar"><div id="live-bar-fill" class="live-bar-fill"></div></div>
+        <div id="live-meta" class="live-meta">WAITING FOR THE NEXT CHALLENGER</div>
+      </section>
+
+      <section class="side-card champion">
+        <div class="side-k">TODAY'S CHAMPION</div>
+        <div id="champ-name" class="champ-name">— — —</div>
+        <div id="champ-score" class="champ-score">0</div>
+        <div id="champ-meta" class="champ-meta">NO RUNS YET</div>
+      </section>
+
+      <section class="side-card howto">
+        <div class="side-k">HOW IT WORKS</div>
+        <ol class="howto-list">
+          <li>AIM AT THE MARKER</li>
+          <li>CLICK WHEN THE HEAD POPS</li>
+          <li>NO PRE-FIRE</li>
+        </ol>
+        <div class="howto-foot">4 LEVELS · SINGLE → QUICK → DOUBLE → SWING</div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="display-foot">
+    <span>STEP UP · 60 SECONDS · NO TUTORIAL</span>
+    <span id="display-count">0 RUNS</span>
+  </footer>
+</div>
+<script type="module" src="src/display.js"></script>
+</body>
+</html>

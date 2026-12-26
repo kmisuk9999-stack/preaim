@@ -1,0 +1,12 @@
+{
+  "name": "preaim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PREAIM — a booth-ready 60-second crosshair-discipline mini game (Cloud9 x JetBrains Sky's The Limit 2026, Category 3).",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080"
+  }
+}

@@ -1,0 +1,46 @@
+✔ starts on the attract screen with safe default settings (2.490831ms)
+✔ attract -> name -> initials -> countdown (0.43725ms)
+✔ backspace removes letters; skip uses YOU; confirm uses typed name (0.21028ms)
+✔ countdown numbers and the transition into play (0.20186ms)
+✔ play -> result -> auto-reset to attract after RESULT_HOLD_MS (0.389161ms)
+✔ play again from result goes back through the countdown (0.18695ms)
+✔ an abandoned initials screen returns to attract after NAME_IDLE_MS (0.1731ms)
+✔ events that do not belong to the current screen are ignored (0.13155ms)
+✔ abort returns to attract from anywhere (0.24953ms)
+✔ settings are validated (session length must be one of the booth choices) (0.28988ms)
+✔ integration: a whole run flows from simulator to leaderboard to attract (3.192423ms)
+✔ rng: mulberry32 is deterministic and stays in [0,1) (4.465643ms)
+✔ rng: gaussian is finite and roughly centred (4.123173ms)
+✔ helpers: clamp / clamp01 / lerp (0.1952ms)
+✔ levels: 4 levels, session split into quarters (0.23807ms)
+✔ targets: home position stays on screen and alternates sides of the pillar (0.347011ms)
+✔ waves: schedule is deterministic for a seed and differs across seeds (2.133711ms)
+✔ waves: every wave is inside the session, ordered, and respects level configs (3.762543ms)
+✔ waves: target count and level mix look like a real 60 s run (21.257825ms)
+✔ waves: shorter sessions are still valid and scaled (0.33168ms)
+✔ wave phase and target motion (0.338921ms)
+✔ combo multiplier ladder (0.13556ms)
+✔ scoreHit: misses outside the radius, reward inside it (0.45195ms)
+✔ ranks are ordered and cover every score (0.16981ms)
+✔ accuracy / mean edge cases (0.11813ms)
+✔ names and formatting (0.308201ms)
+✔ simulation: stronger players score more, deterministically (1.986991ms)
+✔ simulation: pre-firing and slow reaction are punished (0.32052ms)
+✔ preAimLock: locks only during a telegraph when the crosshair is inside the kill radius (0.28235ms)
+✔ no wave lets a player shoot before the peek begins (0.117ms)
+✔ normalizeEntry rejects garbage and clamps ranges (20.171515ms)
+✔ compareEntries: score desc, then earlier run wins (1.974461ms)
+✔ add: returns rank and new-best flag; top() is sorted (0.4489ms)
+✔ persistence: a new instance reads what was saved; corrupt data is dropped (0.30223ms)
+✔ the board is capped at LEADERBOARD_MAX and keeps the best runs (21.161855ms)
+✔ clear empties memory and storage; CSV export has a header and one row per run (0.33914ms)
+✔ handles a broken storage politely (0.22998ms)
+✔ buildEntry maps engine stats into a valid entry (0.294021ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.668154

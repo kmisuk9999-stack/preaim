@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>PREAIM — Crosshair Discipline Drill</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1426'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%233fe0ff' stroke-width='4'/%3E%3Cpath d='M32 8v12M32 44v12M8 32h12M44 32h12' stroke='%23eaf2ff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%233fe0ff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+<div id="app">
+  <div id="viewport">
+    <canvas id="stage" width="1280" height="720" aria-label="PREAIM firing range"></canvas>
+
+    <div id="ui">
+      <button id="operator-btn" class="corner-btn" type="button" title="Operator panel (O)" style="display:none">⚙</button>
+      <button id="sound-btn" class="corner-btn right" type="button" title="Sound on/off">♪</button>
+
+      <!-- ATTRACT -->
+      <section id="screen-attract" class="screen attract">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg class="brand-glyph" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="4" />
+              <path d="M32 6v14M32 44v14M6 32h14M44 32h14" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <circle cx="32" cy="32" r="3" fill="currentColor" />
+            </svg>
+            <span>PREAIM</span>
+          </div>
+          <div class="brand-sub">THE 60-SECOND CROSSHAIR DISCIPLINE TEST</div>
+        </div>
+
+        <div class="attract-cta">CLICK ANYWHERE TO START</div>
+
+        <div class="attract-bestwrap">
+          <div id="attract-meta" class="meta">NO RUNS YET · BE THE FIRST</div>
+          <div id="attract-best" class="best"><span class="best-name">— — —</span><span class="best-score">0</span></div>
+        </div>
+
+        <div class="attract-rules">
+          <div class="rule"><span class="k">1</span><span>AIM AT THE MARKER</span></div>
+          <div class="rule"><span class="k">2</span><span>CLICK WHEN THE HEAD POPS</span></div>
+          <div class="rule"><span class="k">3</span><span>NO PRE-FIRE</span></div>
+        </div>
+
+        <div class="attract-foot">MOUSE ONLY · NO TUTORIAL · 60 SECONDS · 4 LEVELS</div>
+      </section>
+
+      <!-- NAME -->
+      <section id="screen-name" class="screen name">
+        <h2 class="name-title">ENTER YOUR INITIALS</h2>
+        <div class="name-slots">
+          <div class="name-slot"></div>
+          <div class="name-slot"></div>
+          <div class="name-slot"></div>
+        </div>
+        <div id="keypad" class="keypad"></div>
+        <div class="name-hint">3 LETTERS — OR PRESS PLAY ▶ / ENTER TO SKIP</div>
+      </section>
+
+      <!-- COUNTDOWN -->
+      <section id="screen-countdown" class="screen countdown">
+        <div class="countdown-label">GET READY</div>
+        <div id="countdown-num" class="countdown-num">3</div>
+        <div class="countdown-rules">AIM AT THE MARKER &nbsp;→&nbsp; CLICK WHEN THE HEAD POPS &nbsp;→&nbsp; DON'T PRE-FIRE</div>
+      </section>
+
+      <!-- RESULT -->
+      <section id="screen-result" class="screen result">
+        <div class="result-head">
+          <div id="result-newbest" class="newbest" style="display:none">◆ NEW BEST TODAY ◆</div>
+          <div class="result-label">FINAL SCORE</div>
+          <div id="result-score" class="result-score">0</div>
+          <div id="result-tier" class="result-tier" data-tier="D">D · RECRUIT</div>
+          <div id="result-rank-line" class="result-rank"></div>
+        </div>
+        <div id="result-stats" class="result-stats"></div>
+        <div class="result-actions">
+          <button id="play-again" class="cta" type="button">PLAY AGAIN ▶</button>
+          <div id="result-auto" class="result-auto">NEXT PLAYER IN 15S</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- OPERATOR PANEL -->
+  <aside id="operator" class="operator" aria-label="Operator panel">
+    <div class="operator-panel">
+      <div class="op-head">
+        <span>OPERATOR</span>
+        <button id="op-close" class="op-x" type="button">✕</button>
+      </div>
+      <div class="op-row">
+        <div class="op-k">SESSION LENGTH</div>
+        <div class="op-btns">
+          <button type="button" class="op-btn" data-session="30000">30s</button>
+          <button type="button" class="op-btn" data-session="45000">45s</button>
+          <button type="button" class="op-btn" data-session="60000">60s</button>
+          <button type="button" class="op-btn" data-session="90000">90s</button>
+        </div>
+      </div>
+      <label class="op-row op-check"><input id="op-sound" type="checkbox" checked /><span>SOUND</span></label>
+      <label class="op-row op-check"><input id="op-flash" type="checkbox" /><span>REDUCED FLASH / SHAKE</span></label>
+      <div class="op-row op-btns-2">
+        <button id="op-display" class="op-btn wide" type="button">OPEN DISPLAY SCREEN ⧉</button>
+      </div>
+      <div class="op-row op-btns-2">
+        <button id="op-csv" class="op-btn wide" type="button">EXPORT LEADERBOARD CSV</button>
+        <button id="op-clear" class="op-btn wide danger" type="button">CLEAR LEADERBOARD</button>
+      </div>
+      <div id="op-info" class="op-info">0 runs stored locally</div>
+    </div>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

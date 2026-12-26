@@ -1,0 +1,112 @@
+{
+  "time": "2026-12-27T06:05:45",
+  "base": "http://127.0.0.1:39053",
+  "steps": [
+    {
+      "shot": "shot-01-attract.png",
+      "at": "2026-12-27T06:05:50"
+    },
+    {
+      "shot": "shot-02-name.png",
+      "at": "2026-12-27T06:05:51"
+    },
+    {
+      "shot": "shot-03-countdown.png",
+      "at": "2026-12-27T06:05:51"
+    },
+    {
+      "telegraph": {
+        "x": 688,
+        "y": 352,
+        "r": 34,
+        "kind": "single",
+        "level": 1
+      }
+    },
+    {
+      "shot": "shot-04a-telegraph.png",
+      "at": "2026-12-27T06:05:55"
+    },
+    {
+      "shot": "shot-04b-peek.png",
+      "at": "2026-12-27T06:05:56"
+    },
+    {
+      "firstShot": {
+        "score": 338,
+        "hits": 1,
+        "streak": 1,
+        "lastRT": 265.5999999977648,
+        "popups": [
+          "+338",
+          "HEADSHOT"
+        ]
+      }
+    },
+    {
+      "shot": "shot-04c-hit.png",
+      "at": "2026-12-27T06:05:56"
+    },
+    {
+      "prefire": {
+        "early": 1,
+        "streak": 0
+      }
+    },
+    {
+      "shot": "shot-04d-prefire.png",
+      "at": "2026-12-27T06:05:57"
+    },
+    {
+      "result": {
+        "score": 2738,
+        "tier": "B",
+        "rank": 1,
+        "isBest": true,
+        "accuracy": 0.5,
+        "best": 2738,
+        "lbSize": 1,
+        "lbBest": {
+          "id": "run-1798319158016-20051",
+          "name": "JRE",
+          "score": 2738,
+          "accuracy": 0.5,
+          "avgReactionMs": 266,
+          "avgPreAim": 1,
+          "bestStreak": 1,
+          "headshots": 1,
+          "hits": 1,
+          "shots": 2,
+          "tier": "B",
+          "sessionMs": 60000,
+          "at": "2026-12-26T21:05:58.016Z"
+        }
+      }
+    },
+    {
+      "shot": "shot-05-result.png",
+      "at": "2026-12-27T06:05:59"
+    },
+    {
+      "shot": "shot-06-operator.png",
+      "at": "2026-12-27T06:05:59"
+    },
+    {
+      "displayRows": 1,
+      "champion": "JRE"
+    },
+    {
+      "shot": "shot-07-display.png"
+    },
+    {
+      "displayLiveName": "JRE",
+      "displayLiveScore": "0"
+    },
+    {
+      "shot": "shot-08-display-live.png"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "ok": true
+}
