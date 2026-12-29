@@ -128,6 +128,8 @@ encourage committing `.idea`, `.junie` or `.air` folders as evidence. This repos
 `.junie/guidelines.md` — the product contract (no dependencies, no network, pure engine, test
 gates) handed to the JetBrains AI coding agent Junie so it can work on the repo directly.
 
+The AI workflow write-up is in [AI_SHOWCASE.md](AI_SHOWCASE.md).
+
 ## License
 
 MIT — see `LICENSE`.
